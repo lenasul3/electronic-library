@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>المكتبة الإلكترونية</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Tahoma, Arial, sans-serif;
+
+  background: #f8f5ef;
+
+  color: #40382f;
+
+}
+
+header {
+
+  min-height: 75vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  background: linear-gradient(135deg,#e8ddce,#f8f5ef);
+
+  padding: 30px;
+
+}
+
+header h1 {
+
+  font-size: clamp(35px, 7vw, 58px);
+
+  margin-bottom: 12px;
+
+}
+
+header p {
+
+  font-size: 18px;
+
+  color: #776b5e;
+
+}
+
+.explore {
+
+  margin-top: 35px;
+
+  padding: 13px 30px;
+
+  border-radius: 30px;
+
+  background: #76634f;
+
+  color: white;
+
+  text-decoration: none;
+
+}
+
+section {
+
+  padding: 45px 20px;
+
+  max-width: 1000px;
+
+  margin: auto;
+
+}
+
+h2 {
+
+  text-align: center;
+
+}
+
+.categories {
+
+  display: grid;
+
+  grid-template-columns: repeat(2,1fr);
+
+  gap: 18px;
+
+  margin-top: 30px;
+
+}
+
+.category {
+
+  background: white;
+
+  border: 1px solid #e7ded2;
+
+  border-radius: 18px;
+
+  padding: 30px 10px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  font-size: 19px;
+
+  color: #574a3d;
+
+  transition: .2s;
+
+}
+
+.category:hover {
+
+  background: #eee5d9;
+
+  transform: translateY(-3px);
+
+}
+
+.emoji {
+
+  display: block;
+
+  font-size: 35px;
+
+  margin-bottom: 12px;
+
+}
+
+#booksPage {
+
+  display: none;
+
+}
+
+.back {
+
+  border: none;
+
+  border-radius: 20px;
+
+  padding: 10px 22px;
+
+  background: #76634f;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+}
+
+.book {
+
+  background: white;
+
+  border: 1px solid #e7ded2;
+
+  padding: 20px;
+
+  margin-top: 15px;
+
+  border-radius: 14px;
+
+}
+
+.book h3 {
+
+  margin-top: 0;
+
+}
+
+.book a {
+
+  color: #76634f;
+
+  font-weight: bold;
+
+}
+
+.empty {
+
+  text-align: center;
+
+  padding: 35px 10px;
+
+  color: #887d70;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 25px;
+
+  color: #887d70;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>المكتبة الإلكترونية</h1>
+
+  <p>بين صفحات الكتب تبدأ حكايات المعرفة</p>
+
+  <a class="explore" href="#categories">استكشف المكتبة ↓</a>
+
+</header>
+
+<section id="categories">
+
+  <h2>أقسام المكتبة</h2>
+
+  <p style="text-align:center;color:#887d70">
+
+    اختاري القسم الذي ترغبين في استكشافه
+
+  </p>
+
+  <div class="categories">
+
+    <div class="category" onclick="openCategory('children')">
+
+      <span class="emoji">📚</span>
+
+      قصص أطفال
+
+    </div>
+
+    <div class="category" onclick="openCategory('religious')">
+
+      <span class="emoji">🕌</span>
+
+      كتب دينية
+
+    </div>
+
+    <div class="category" onclick="openCategory('science')">
+
+      <span class="emoji">🔬</span>
+
+      كتب علمية
+
+    </div>
+
+    <div class="category" onclick="openCategory('history')">
+
+      <span class="emoji">🏛️</span>
+
+      كتب تاريخ
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="booksPage">
+
+  <button class="back" onclick="goBack()">
+
+    ← رجوع للأقسام
+
+  </button>
+
+  <h2 id="categoryTitle"></h2>
+
+  <div id="bookList"></div>
+
+</section>
+
+<footer>
+
+  المكتبة الإلكترونية © 2026
+
+</footer>
+
+<script>
+
+const books = {
+
+  children: [],
+
+  religious: [],
+
+  science: [],
+
+  history: []
+
+};
+
+const titles = {
+
+  children: "قصص أطفال",
+
+  religious: "كتب دينية",
+
+  science: "كتب علمية",
+
+  history: "كتب تاريخ"
+
+};
+
+function openCategory(category) {
+
+  document.getElementById("categories").style.display = "none";
+
+  document.getElementById("booksPage").style.display = "block";
+
+  document.getElementById("categoryTitle").textContent =
+
+    titles[category];
+
+  const list = document.getElementById("bookList");
+
+  list.innerHTML = "";
+
+  if (books[category].length === 0) {
+
+    list.innerHTML =
+
+      '<div class="empty">سيتم إضافة الكتب إلى هذا القسم قريبًا 📖</div>';
+
+    return;
+
+  }
+
+  books[category].forEach(book => {
+
+    const item = document.createElement("div");
+
+    item.className = "book";
+
+    const name = document.createElement("h3");
+
+    name.textContent = book.name;
+
+    item.appendChild(name);
+
+    if (book.description) {
+
+      const desc = document.createElement("p");
+
+      desc.textContent = book.description;
+
+      item.appendChild(desc);
+
+    }
+
+    if (book.link) {
+
+      const link = document.createElement("a");
+
+      link.href = book.link;
+
+      link.target = "_blank";
+
+      link.rel = "noopener";
+
+      link.textContent = "قراءة الكتاب";
+
+      item.appendChild(link);
+
+    }
+
+    list.appendChild(item);
+
+  });
+
+}
+
+function goBack() {
+
+  document.getElementById("booksPage").style.display = "none";
+
+  document.getElementById("categories").style.display = "block";
+
+  document.getElementById("categories").scrollIntoView();
+
+}
+
+</script>
+
+</body>
+
+</html>

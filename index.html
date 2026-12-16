@@ -14,148 +14,96 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f8f5ef;
-  color: #493c31;
+  background: #f7f3ee;
+  color: #40352f;
+  text-align: center;
 }
 
 header {
-  background: #76634f;
+  background: #705548;
   color: white;
-  text-align: center;
-  padding: 65px 15px;
+  padding: 45px 15px;
 }
 
 header h1 {
-  font-size: 36px;
-  margin: 0 0 15px;
+  margin: 0;
+  font-size: 32px;
 }
 
 header p {
-  font-size: 16px;
-  margin: 0;
+  margin-bottom: 0;
 }
 
-.container {
-  max-width: 950px;
-  margin: auto;
-  padding: 35px 20px;
+main {
+  padding: 25px 15px;
 }
 
 h2 {
-  text-align: center;
-  margin-bottom: 30px;
-  color: #76634f;
+  color: #705548;
 }
 
 .categories {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 650px;
+  margin: 30px auto;
 }
 
 .category {
   background: white;
-  border: 1px solid #e8ded1;
-  border-radius: 16px;
-  padding: 30px 10px;
-  text-align: center;
-  cursor: pointer;
-  transition: 0.2s;
-  color: #76634f;
+  border: 2px solid #d7c4b8;
+  border-radius: 15px;
+  padding: 25px 10px;
   font-size: 19px;
-  font-weight: bold;
+  color: #705548;
+  cursor: pointer;
 }
 
-.category:hover {
-  background: #eee5d9;
-  transform: translateY(-3px);
-}
-
-.category span {
-  display: block;
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+.category:active {
+  background: #eadfd7;
 }
 
 .book {
   background: white;
-  border: 1px solid #e8ded1;
-  border-radius: 16px;
-  overflow: hidden;
-  text-align: center;
-  padding-bottom: 18px;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 300px;
+  margin: 25px auto;
+  box-shadow: 0 3px 12px #00000012;
 }
 
 .book img {
   width: 100%;
-  height: 220px;
+  max-width: 220px;
+  height: 290px;
   object-fit: contain;
-  background: #eee8df;
-  display: block;
+  border-radius: 8px;
 }
 
 .book h3 {
-  font-size: 16px;
-  margin: 15px 8px 8px;
+  color: #705548;
 }
 
-.book p {
-  font-size: 13px;
-  color: #887d70;
-  padding: 0 10px;
-}
-
-.read-button {
+.read-button, .back-button {
   display: inline-block;
-  background: #76634f;
+  background: #705548;
   color: white;
   text-decoration: none;
-  padding: 11px 22px;
-  border-radius: 25px;
-  margin-top: 8px;
-}
-
-.read-button:hover {
-  background: #574735;
-}
-
-.back-button {
-  display: block;
-  margin: 0 auto 25px;
-  padding: 12px 25px;
   border: none;
-  border-radius: 25px;
-  background: #76634f;
-  color: white;
+  border-radius: 10px;
+  padding: 12px 25px;
   font-size: 16px;
   cursor: pointer;
+  margin: 8px;
 }
 
-#booksPage {
-  display: none;
+#booksPage[hidden] {
+  display: none !important;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #887d70;
-  font-size: 13px;
-}
-
-@media (max-width: 400px) {
-  .book img {
-    height: 180px;
-  }
-
-  header h1 {
-    font-size: 29px;
-  }
+#categoriesPage[hidden] {
+  display: none !important;
 }
 </style>
 </head>
@@ -163,160 +111,127 @@ footer {
 <body>
 
 <header>
-  <h1>المكتبة الإلكترونية 📚</h1>
-  <p>رحلتك إلى عالم المعرفة والقراءة</p>
+  <h1>المكتبة الإلكترونية</h1>
+  <p>اقرأ، تعلّم، واكتشف عوالم جديدة</p>
 </header>
 
-<main class="container">
+<main>
 
-  <section id="categories">
-    <h2>استكشف أقسام المكتبة</h2>
+  <section id="categoriesPage">
+    <h2>أقسام المكتبة</h2>
 
     <div class="categories">
-
-      <button class="category" onclick="openCategory('children')">
-        <span>🧸</span>
-        قصص أطفال
-      </button>
-
-      <button class="category" onclick="openCategory('religious')">
-        <span>📖</span>
-        كتب دينية
-      </button>
-
-      <button class="category" onclick="openCategory('science')">
-        <span>🔬</span>
-        كتب علمية
-      </button>
-
-      <button class="category" onclick="openCategory('history')">
-        <span>🏛️</span>
-        كتب تاريخ
-      </button>
-
+      <button class="category" data-category="children">قصص الأطفال</button>
+      <button class="category" data-category="religious">كتب دينية</button>
+      <button class="category" data-category="science">كتب علمية</button>
+      <button class="category" data-category="history">كتب تاريخ</button>
     </div>
   </section>
 
-  <section id="booksPage">
-
-    <button class="back-button" onclick="goBack()">
-      ← الرجوع للأقسام
-    </button>
-
+  <section id="booksPage" hidden>
+    <button class="back-button" id="backButton">رجوع للأقسام</button>
     <h2 id="categoryTitle"></h2>
-
-    <div id="bookList" class="book-grid"></div>
-
+    <div id="booksContainer"></div>
   </section>
 
 </main>
 
-<footer>
-  المكتبة الإلكترونية © 2026
-</footer>
-
 <script>
-
 const books = {
+  children: {
+    title: "قصص الأطفال",
+    items: [
+      {
+        name: "Little Red Riding Hood",
+        cover: "IMG_0059.png",
+        file: "little-red-riding-hood-heroica-books.pdf"
+      }
+    ]
+  },
 
-  children: [
-    {
-      name: "Little Red Riding Hood",
-      description: "قصة ذات الرداء الأحمر",
-      cover: "IMG_0059.png",
-      link: "little-red-riding-hood-heroica-books.pdf"
-    }
-  ],
+  religious: {
+    title: "الكتب الدينية",
+    items: [
+      {
+        name: "السيرة النبوية",
+        cover: "IMG_0058.png",
+        file: "alsyra_alnubawia.pdf"
+      }
+    ]
+  },
 
-  religious: [
-    {
-      name: "السيرة النبوية",
-      description: "كتاب في السيرة النبوية",
-      cover: "IMG_0058.png",
-      link: "alsyra_alnubawia.pdf"
-    }
-  ],
+  science: {
+    title: "الكتب العلمية",
+    items: [
+      {
+        name: "علم الأحياء الدقيقة",
+        cover: "IMG_0060.png",
+        file: "علم_الأحياء_الدقيقة.pdf"
+      }
+    ]
+  },
 
-  science: [
-    {
-      name: "علم الأحياء الدقيقة",
-      description: "كتاب في العلوم والأحياء",
-      cover: "IMG_0060.png",
-      link: "علم_الأحياء_الدقيقة.pdf"
-    }
-  ],
-
-  history: [
-    {
-      name: "موجز تاريخ الدولة السعودية",
-      description: "رحلة في تاريخ الدولة السعودية",
-      cover: "IMG_0057.png",
-      link: "موجز-تاريخ-الدولة-السعودية.pdf"
-    }
-  ]
-
+  history: {
+    title: "كتب التاريخ",
+    items: [
+      {
+        name: "موجز تاريخ الدولة السعودية",
+        cover: "IMG_0057.png",
+        file: "موجز-تاريخ-الدولة-السعودية.pdf"
+      }
+    ]
+  }
 };
 
-const titles = {
-  children: "قصص أطفال 🧸",
-  religious: "كتب دينية 📖",
-  science: "كتب علمية 🔬",
-  history: "كتب تاريخ 🏛️"
-};
+const categoriesPage = document.getElementById("categoriesPage");
+const booksPage = document.getElementById("booksPage");
+const categoryTitle = document.getElementById("categoryTitle");
+const booksContainer = document.getElementById("booksContainer");
 
-function openCategory(category) {
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    const category = books[button.dataset.category];
 
-  document.getElementById("categories").style.display = "none";
-  document.getElementById("booksPage").style.display = "block";
+    if (!category) return;
 
-  document.getElementById("categoryTitle").textContent =
-    titles[category];
+    categoryTitle.textContent = category.title;
+    booksContainer.innerHTML = "";
 
-  const list = document.getElementById("bookList");
-  list.innerHTML = "";
+    category.items.forEach(book => {
+      const card = document.createElement("div");
+      card.className = "book";
 
-  books[category].forEach(book => {
+      const cover = document.createElement("img");
+      cover.src = encodeURI(book.cover);
+      cover.alt = book.name;
 
-    const item = document.createElement("div");
-    item.className = "book";
+      const name = document.createElement("h3");
+      name.textContent = book.name;
 
-    const cover = document.createElement("img");
-    cover.src = book.cover;
-    cover.alt = book.name;
+      const read = document.createElement("a");
+      read.className = "read-button";
+      read.textContent = "قراءة الكتاب";
+      read.href = encodeURI(book.file);
+      read.target = "_blank";
+      read.rel = "noopener";
 
-    item.appendChild(cover);
+      card.appendChild(cover);
+      card.appendChild(name);
+      card.appendChild(read);
+      booksContainer.appendChild(card);
+    });
 
-    const name = document.createElement("h3");
-    name.textContent = book.name;
-    item.appendChild(name);
-
-    const description = document.createElement("p");
-    description.textContent = book.description;
-    item.appendChild(description);
-
-    const link = document.createElement("a");
-    link.href = book.link;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.className = "read-button";
-    link.textContent = "قراءة الكتاب";
-
-    item.appendChild(link);
-    list.appendChild(item);
-
+    categoriesPage.hidden = true;
+    booksPage.hidden = false;
+    window.scrollTo(0, 0);
   });
+});
 
+document.getElementById("backButton").addEventListener("click", () => {
+  booksPage.hidden = true;
+  categoriesPage.hidden = false;
   window.scrollTo(0, 0);
-}
-
-function goBack() {
-
-  document.getElementById("booksPage").style.display = "none";
-  document.getElementById("categories").style.display = "block";
-
-  window.scrollTo(0, 0);
-}
-
+});
 </script>
 
 </body>

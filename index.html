@@ -1,14 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المكتبة الإلكترونية</title>
 
 <style>
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -18,35 +24,98 @@ body {
   color: #40382f;
 }
 
-header {
+/* المقدمة */
+
+header.hero {
   min-height: 75vh;
+  position: relative;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: linear-gradient(135deg,#e8ddce,#f8f5ef);
-  padding: 30px;
+  padding: 35px 22px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(48, 35, 25, 0.52),
+      rgba(48, 35, 25, 0.62)
+    ),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85")
+    center/cover no-repeat;
 }
 
-header h1 {
-  font-size: clamp(35px, 7vw, 58px);
-  margin-bottom: 12px;
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  color: #fffaf2;
 }
 
-header p {
-  font-size: 18px;
-  color: #776b5e;
+.hero-icon {
+  display: block;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.welcome {
+  color: #ead8bc;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+header.hero h1 {
+  font-size: clamp(36px, 7vw, 60px);
+  margin: 15px 0;
+  color: #fffaf2;
+}
+
+.hero-description {
+  color: #f0e5d7;
+  font-size: 17px;
+  line-height: 2;
+  max-width: 520px;
+  margin: 15px auto;
 }
 
 .explore {
-  margin-top: 35px;
-  padding: 13px 30px;
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 32px;
   border-radius: 30px;
-  background: #76634f;
-  color: white;
+  background: #c5a77e;
+  color: #382b20;
   text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
 }
+
+.explore:hover {
+  background: #e1c9a8;
+  transform: translateY(-3px);
+}
+
+.explore span {
+  margin-right: 8px;
+}
+
+.scroll-hint {
+  margin-top: 35px;
+  color: #f0e5d7;
+  font-size: 13px;
+  animation: float 1.8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+/* الأقسام */
 
 section {
   padding: 45px 20px;
@@ -56,11 +125,12 @@ section {
 
 h2 {
   text-align: center;
+  color: #574a3d;
 }
 
 .categories {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
   margin-top: 30px;
 }
@@ -87,6 +157,8 @@ h2 {
   font-size: 35px;
   margin-bottom: 12px;
 }
+
+/* صفحة الكتب */
 
 #booksPage {
   display: none;
@@ -126,6 +198,10 @@ h2 {
   color: #574a3d;
 }
 
+.book p {
+  color: #887d70;
+}
+
 .read-button {
   display: inline-block;
   background: #76634f;
@@ -137,25 +213,66 @@ h2 {
   margin-top: 10px;
 }
 
+/* أسفل الموقع */
+
 footer {
   text-align: center;
   padding: 25px;
   color: #887d70;
 }
+
+/* الجوال */
+
+@media (max-width: 480px) {
+  .categories {
+    gap: 12px;
+  }
+
+  .category {
+    padding: 25px 8px;
+    font-size: 17px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>المكتبة الإلكترونية</h1>
-  <p>بين صفحات الكتب تبدأ حكايات المعرفة</p>
-  <a class="explore" href="#categories">
-    استكشف المكتبة ↓
-  </a>
+<!-- المقدمة -->
+
+<header class="hero">
+
+  <div class="hero-content">
+
+    <span class="hero-icon">📖</span>
+
+    <p class="welcome">أهلًا بكِ في عالم المعرفة</p>
+
+    <h1>المكتبة الإلكترونية</h1>
+
+    <p class="hero-description">
+      بين صفحات الكتب تبدأ حكايات المعرفة،
+      وكل كتاب يفتح لكِ بابًا لعالم جديد.
+    </p>
+
+    <a class="explore" href="#categories">
+      استكشف المكتبة
+      <span>↓</span>
+    </a>
+
+    <div class="scroll-hint">
+      اسحبي للأسفل لاكتشاف الأقسام
+    </div>
+
+  </div>
+
 </header>
 
+<!-- أقسام المكتبة -->
+
 <section id="categories">
+
   <h2>أقسام المكتبة</h2>
 
   <p style="text-align:center;color:#887d70">
@@ -185,15 +302,21 @@ footer {
     </div>
 
   </div>
+
 </section>
 
+<!-- صفحة عرض الكتب -->
+
 <section id="booksPage">
+
   <button class="back" onclick="goBack()">
     ← رجوع للأقسام
   </button>
 
   <h2 id="categoryTitle"></h2>
+
   <div id="bookList"></div>
+
 </section>
 
 <footer>
@@ -201,6 +324,8 @@ footer {
 </footer>
 
 <script>
+
+/* الكتب والأغلفة */
 
 const books = {
 
@@ -242,12 +367,16 @@ const books = {
 
 };
 
+/* أسماء الأقسام */
+
 const titles = {
   children: "قصص أطفال",
   religious: "كتب دينية",
   science: "كتب علمية",
   history: "كتب تاريخ"
 };
+
+/* فتح القسم */
 
 function openCategory(category) {
 
@@ -294,7 +423,10 @@ function openCategory(category) {
   });
 
   window.scrollTo(0, 0);
+
 }
+
+/* الرجوع للأقسام */
 
 function goBack() {
 

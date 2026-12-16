@@ -166,7 +166,8 @@ const books = {
       {
         name: "علم الأحياء الدقيقة",
         cover: "IMG_0060.png",
-        file: "علم_الأحياء_الدقيقة.pdf"
+file: "%E2%80%8E%E2%81%A8%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%A7%D9%94%D8%AD%D9%8A%D8%A7%D8%A1_%D8%A7%D9%84%D8%AF%D9%82%D9%8A%D9%82%D8%A9%E2%81%A9.pdf"
+        
       }
     ]
   },
@@ -177,7 +178,9 @@ const books = {
       {
         name: "موجز تاريخ الدولة السعودية",
         cover: "IMG_0057.png",
-        file: "موجز-تاريخ-الدولة-السعودية.pdf"
+        
+file: "%E2%80%8E%E2%81%A8%D9%85%D9%88%D8%AC%D8%B2-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9%E2%81%A9.pdf"
+
       }
     ]
   }
@@ -211,7 +214,7 @@ document.querySelectorAll(".category").forEach(button => {
       const read = document.createElement("a");
       read.className = "read-button";
       read.textContent = "قراءة الكتاب";
-      read.href = encodeURI(book.file);
+      read.href = book.file;
       read.target = "_blank";
       read.rel = "noopener";
 

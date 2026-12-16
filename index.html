@@ -1,417 +1,323 @@
+
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>المكتبة الإلكترونية</title>
 
 <style>
-
 * {
-
   box-sizing: border-box;
-
 }
 
 body {
-
   margin: 0;
-
-  font-family: Tahoma, Arial, sans-serif;
-
+  font-family: Arial, sans-serif;
   background: #f8f5ef;
-
-  color: #40382f;
-
+  color: #493c31;
 }
 
 header {
-
-  min-height: 75vh;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: center;
-
+  background: #76634f;
+  color: white;
   text-align: center;
-
-  background: linear-gradient(135deg,#e8ddce,#f8f5ef);
-
-  padding: 30px;
-
+  padding: 65px 15px;
 }
 
 header h1 {
-
-  font-size: clamp(35px, 7vw, 58px);
-
-  margin-bottom: 12px;
-
+  font-size: 36px;
+  margin: 0 0 15px;
 }
 
 header p {
-
-  font-size: 18px;
-
-  color: #776b5e;
-
+  font-size: 16px;
+  margin: 0;
 }
 
-.explore {
-
-  margin-top: 35px;
-
-  padding: 13px 30px;
-
-  border-radius: 30px;
-
-  background: #76634f;
-
-  color: white;
-
-  text-decoration: none;
-
-}
-
-section {
-
-  padding: 45px 20px;
-
-  max-width: 1000px;
-
+.container {
+  max-width: 950px;
   margin: auto;
-
+  padding: 35px 20px;
 }
 
 h2 {
-
   text-align: center;
-
+  margin-bottom: 30px;
+  color: #76634f;
 }
 
 .categories {
-
   display: grid;
-
-  grid-template-columns: repeat(2,1fr);
-
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
-
-  margin-top: 30px;
-
 }
 
 .category {
-
   background: white;
-
-  border: 1px solid #e7ded2;
-
-  border-radius: 18px;
-
+  border: 1px solid #e8ded1;
+  border-radius: 16px;
   padding: 30px 10px;
-
   text-align: center;
-
   cursor: pointer;
-
+  transition: 0.2s;
+  color: #76634f;
   font-size: 19px;
-
-  color: #574a3d;
-
-  transition: .2s;
-
+  font-weight: bold;
 }
 
 .category:hover {
-
   background: #eee5d9;
-
   transform: translateY(-3px);
-
 }
 
-.emoji {
-
+.category span {
   display: block;
-
-  font-size: 35px;
-
+  font-size: 38px;
   margin-bottom: 12px;
-
 }
 
-#booksPage {
-
-  display: none;
-
-}
-
-.back {
-
-  border: none;
-
-  border-radius: 20px;
-
-  padding: 10px 22px;
-
-  background: #76634f;
-
-  color: white;
-
-  cursor: pointer;
-
-  font-size: 15px;
-
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .book {
-
   background: white;
+  border: 1px solid #e8ded1;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 18px;
+}
 
-  border: 1px solid #e7ded2;
-
-  padding: 20px;
-
-  margin-top: 15px;
-
-  border-radius: 14px;
-
+.book img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #eee8df;
+  display: block;
 }
 
 .book h3 {
-
-  margin-top: 0;
-
+  font-size: 16px;
+  margin: 15px 8px 8px;
 }
 
-.book a {
-
-  color: #76634f;
-
-  font-weight: bold;
-
-}
-
-.empty {
-
-  text-align: center;
-
-  padding: 35px 10px;
-
+.book p {
+  font-size: 13px;
   color: #887d70;
+  padding: 0 10px;
+}
 
+.read-button {
+  display: inline-block;
+  background: #76634f;
+  color: white;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 25px;
+  margin-top: 8px;
+}
+
+.read-button:hover {
+  background: #574735;
+}
+
+.back-button {
+  display: block;
+  margin: 0 auto 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #76634f;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#booksPage {
+  display: none;
 }
 
 footer {
-
   text-align: center;
-
   padding: 25px;
-
   color: #887d70;
-
+  font-size: 13px;
 }
 
-</style>
+@media (max-width: 400px) {
+  .book img {
+    height: 180px;
+  }
 
+  header h1 {
+    font-size: 29px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-
-  <h1>المكتبة الإلكترونية</h1>
-
-  <p>بين صفحات الكتب تبدأ حكايات المعرفة</p>
-
-  <a class="explore" href="#categories">استكشف المكتبة ↓</a>
-
+  <h1>المكتبة الإلكترونية 📚</h1>
+  <p>رحلتك إلى عالم المعرفة والقراءة</p>
 </header>
 
-<section id="categories">
+<main class="container">
 
-  <h2>أقسام المكتبة</h2>
+  <section id="categories">
+    <h2>استكشف أقسام المكتبة</h2>
 
-  <p style="text-align:center;color:#887d70">
+    <div class="categories">
 
-    اختاري القسم الذي ترغبين في استكشافه
+      <button class="category" onclick="openCategory('children')">
+        <span>🧸</span>
+        قصص أطفال
+      </button>
 
-  </p>
+      <button class="category" onclick="openCategory('religious')">
+        <span>📖</span>
+        كتب دينية
+      </button>
 
-  <div class="categories">
+      <button class="category" onclick="openCategory('science')">
+        <span>🔬</span>
+        كتب علمية
+      </button>
 
-    <div class="category" onclick="openCategory('children')">
-
-      <span class="emoji">📚</span>
-
-      قصص أطفال
-
-    </div>
-
-    <div class="category" onclick="openCategory('religious')">
-
-      <span class="emoji">🕌</span>
-
-      كتب دينية
-
-    </div>
-
-    <div class="category" onclick="openCategory('science')">
-
-      <span class="emoji">🔬</span>
-
-      كتب علمية
+      <button class="category" onclick="openCategory('history')">
+        <span>🏛️</span>
+        كتب تاريخ
+      </button>
 
     </div>
+  </section>
 
-    <div class="category" onclick="openCategory('history')">
+  <section id="booksPage">
 
-      <span class="emoji">🏛️</span>
+    <button class="back-button" onclick="goBack()">
+      ← الرجوع للأقسام
+    </button>
 
-      كتب تاريخ
+    <h2 id="categoryTitle"></h2>
 
-    </div>
+    <div id="bookList" class="book-grid"></div>
 
-  </div>
+  </section>
 
-</section>
-
-<section id="booksPage">
-
-  <button class="back" onclick="goBack()">
-
-    ← رجوع للأقسام
-
-  </button>
-
-  <h2 id="categoryTitle"></h2>
-
-  <div id="bookList"></div>
-
-</section>
+</main>
 
 <footer>
-
   المكتبة الإلكترونية © 2026
-
 </footer>
 
 <script>
 
 const books = {
 
-  children: [],
+  children: [
+    {
+      name: "Little Red Riding Hood",
+      description: "قصة ذات الرداء الأحمر",
+      cover: "IMG_0059.png",
+      link: "little-red-riding-hood-heroica-books.pdf"
+    }
+  ],
 
-  religious: [],
+  religious: [
+    {
+      name: "السيرة النبوية",
+      description: "كتاب في السيرة النبوية",
+      cover: "IMG_0058.png",
+      link: "alsyra_alnubawia.pdf"
+    }
+  ],
 
-  science: [],
+  science: [
+    {
+      name: "علم الأحياء الدقيقة",
+      description: "كتاب في العلوم والأحياء",
+      cover: "IMG_0060.png",
+      link: "علم_الأحياء_الدقيقة.pdf"
+    }
+  ],
 
-  history: []
+  history: [
+    {
+      name: "موجز تاريخ الدولة السعودية",
+      description: "رحلة في تاريخ الدولة السعودية",
+      cover: "IMG_0057.png",
+      link: "موجز-تاريخ-الدولة-السعودية.pdf"
+    }
+  ]
 
 };
 
 const titles = {
-
-  children: "قصص أطفال",
-
-  religious: "كتب دينية",
-
-  science: "كتب علمية",
-
-  history: "كتب تاريخ"
-
+  children: "قصص أطفال 🧸",
+  religious: "كتب دينية 📖",
+  science: "كتب علمية 🔬",
+  history: "كتب تاريخ 🏛️"
 };
 
 function openCategory(category) {
 
   document.getElementById("categories").style.display = "none";
-
   document.getElementById("booksPage").style.display = "block";
 
   document.getElementById("categoryTitle").textContent =
-
     titles[category];
 
   const list = document.getElementById("bookList");
-
   list.innerHTML = "";
-
-  if (books[category].length === 0) {
-
-    list.innerHTML =
-
-      '<div class="empty">سيتم إضافة الكتب إلى هذا القسم قريبًا 📖</div>';
-
-    return;
-
-  }
 
   books[category].forEach(book => {
 
     const item = document.createElement("div");
-
     item.className = "book";
 
+    const cover = document.createElement("img");
+    cover.src = book.cover;
+    cover.alt = book.name;
+
+    item.appendChild(cover);
+
     const name = document.createElement("h3");
-
     name.textContent = book.name;
-
     item.appendChild(name);
 
-    if (book.description) {
+    const description = document.createElement("p");
+    description.textContent = book.description;
+    item.appendChild(description);
 
-      const desc = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = book.link;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.className = "read-button";
+    link.textContent = "قراءة الكتاب";
 
-      desc.textContent = book.description;
-
-      item.appendChild(desc);
-
-    }
-
-    if (book.link) {
-
-      const link = document.createElement("a");
-
-      link.href = book.link;
-
-      link.target = "_blank";
-
-      link.rel = "noopener";
-
-      link.textContent = "قراءة الكتاب";
-
-      item.appendChild(link);
-
-    }
-
+    item.appendChild(link);
     list.appendChild(item);
 
   });
 
+  window.scrollTo(0, 0);
 }
 
 function goBack() {
 
   document.getElementById("booksPage").style.display = "none";
-
   document.getElementById("categories").style.display = "block";
 
-  document.getElementById("categories").scrollIntoView();
-
+  window.scrollTo(0, 0);
 }
 
 </script>
 
 </body>
-
 </html>
